@@ -53,7 +53,7 @@ ADAPT is a Java 21 / Maven Fiji plugin; build, architecture and conventions are 
 - **OK without asking**:
   - Editing Java under `src/main/java` and `src/test/java`.
   - Editing `pom.xml`, including the version bump on every change that `AGENTS.md` requires, along with `CITATION.cff`, `docs/conf.py` and the Markdown user docs in `docs/` (covered by the `.md` rule in §2). Dependency changes in `pom.xml` still need a "yes" (§3).
-  - Running the unit tests: `./mvnw clean test`, or one class or method with `-Dtest=…`.
+  - Running the unit tests: `./mvnw clean test`, or one class or method with `-Dtest=…` (about 1.5 min for the full suite, measured 2026-12-05).
   - `bin\smoke-test-fiji.cmd` (a read-only classpath check).
 - **Ask first**:
   - `bin\compute-baseline.cmd` and `bin\verify-baseline.cmd`: the end-to-end output check against `test_data/baselines/`. `compute-baseline` rewrites the stored hashes, so run it only when an output change is intentional.

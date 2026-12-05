@@ -32,6 +32,7 @@ import net.calm.iaclasslibrary.IO.BioFormats.LocationAgnosticBioFormatsImg;
 import net.calm.iaclasslibrary.Lut.LUTCreator;
 import net.calm.iaclasslibrary.Overlay.OverlayToRoi;
 import net.calm.iaclasslibrary.Process.MultiThreadedProcess;
+import net.calm.iaclasslibrary.Process.ProcessParams;
 import net.calm.iaclasslibrary.UserVariables.UserVariables;
 import net.calm.iaclasslibrary.UtilClasses.GenUtils;
 
@@ -142,10 +143,18 @@ public class MultiThreadedVisualisationGenerator extends MultiThreadedProcess {
         rm.close();
     }
 
-    public MultiThreadedVisualisationGenerator duplicate() {
-        MultiThreadedVisualisationGenerator newProcess = new MultiThreadedVisualisationGenerator();
-        this.updateOutputDests(newProcess);
-        return newProcess;
+    @Override
+    protected MultiThreadedVisualisationGenerator copy() {
+        return new MultiThreadedVisualisationGenerator();
+    }
+
+    /**
+     * No-op: this generator is configured through its constructor, not
+     * {@link ProcessParams}.
+     */
+    @Override
+    public void setup(BioFormatsImg img, ProcessParams params) {
+
     }
 
     public void setup(LocationAgnosticBioFormatsImg var1, Properties var2, String[] var3){

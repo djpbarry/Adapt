@@ -24,6 +24,7 @@ import net.calm.iaclasslibrary.Cell.CellData;
 import net.calm.iaclasslibrary.IO.BioFormats.BioFormatsImg;
 import net.calm.iaclasslibrary.IO.BioFormats.LocationAgnosticBioFormatsImg;
 import net.calm.iaclasslibrary.Process.MultiThreadedProcess;
+import net.calm.iaclasslibrary.Process.ProcessParams;
 import net.calm.iaclasslibrary.UserVariables.UserVariables;
 import net.calm.iaclasslibrary.UtilClasses.GenUtils;
 
@@ -123,10 +124,18 @@ public class MultiThreadedOutputGenerator extends MultiThreadedProcess {
         return fluorData;
     }
 
-    public MultiThreadedOutputGenerator duplicate() {
-        MultiThreadedOutputGenerator newProcess = new MultiThreadedOutputGenerator();
-        this.updateOutputDests(newProcess);
-        return newProcess;
+    @Override
+    protected MultiThreadedOutputGenerator copy() {
+        return new MultiThreadedOutputGenerator();
+    }
+
+    /**
+     * No-op: this generator is configured through its constructor, not
+     * {@link ProcessParams}.
+     */
+    @Override
+    public void setup(BioFormatsImg img, ProcessParams params) {
+
     }
 
     public void setup(LocationAgnosticBioFormatsImg var1, Properties var2, String[] var3){

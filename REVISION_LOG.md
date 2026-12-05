@@ -27,6 +27,34 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-05 — Adapt to the `IAClassLibrary` `v2.5.0` `MultiThreadedProcess` contract
+
+The bump from `IAClassLibrary` `v2.0.23` to `v2.5.0` (`d9e8f6a`) broke
+compilation. `v2.5.0` changed two abstract methods of `MultiThreadedProcess`:
+
+- `abstract duplicate()` became a concrete, deprecated `duplicate()` that calls
+  a new `protected abstract copy()` and rewires downstream processes itself.
+- `abstract setup(BioFormatsImg, Properties, String[])` became concrete and
+  deprecated, replaced by `abstract setup(BioFormatsImg, ProcessParams)`.
+
+`MultiThreadedOutputGenerator` and `MultiThreadedVisualisationGenerator` now
+implement `copy()` (returning a fresh no-arg instance, as their old
+`duplicate()` overrides did; those overrides were removed) and a no-op
+`setup(BioFormatsImg, ProcessParams)`. The no-op legacy `setup(..., Properties,
+String[])` overrides are kept so the deprecated base version, which would build
+`ProcessParams` from a `null` `props`, is never reached. Nothing in ADAPT calls
+these methods (the generators are built via their full constructors and started
+with `run()`/`start()`), so behaviour is unchanged. `TrackerLibrary` `v4.0.8`
+does not reference `MultiThreadedProcess`. 31/31 green.
+
+Version bumped to `4.0.35`.
+
+Lesson: run `mvnw verify` before committing a dependency bump, not after. javac
+reports only the first missing abstract method per class, so read the new base
+class rather than fixing errors one compile at a time.
+
+---
+
 ## 2026-10-12 — inTRACKtive track export (Phase F1 / M9 Stage 1)
 
 Added a data-only exporter so ADAPT's cell trajectories can be opened in
