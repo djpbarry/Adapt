@@ -1156,13 +1156,19 @@ verification and release mechanics.
 
 - [ ] **Push and get CI green.** The `IAClassLibrary v2.5.0` bump (`d9e8f6a`)
       broke compilation; the fix (`4.0.35`) must be pushed with it.
-- [ ] **Review the `IAClassLibrary v2.0.23 → v2.5.0` bump in Fiji.** So far only
-      compile + 31/31 unit tests are proven. Run `bin\verify-baseline.cmd` and the
-      H2 smoke test (`Analyse Movie`, `Batch Analysis`, `Analyse TrackMate File`,
-      macro replay). Per the H5 baseline rule, any output differences must be
-      reviewed and explained before regenerating the baseline with
-      `bin\compute-baseline.cmd`. Record the outcome in `REVISION_LOG.md`, and add
-      any user-visible changes to `RELEASE_NOTES.md`.
+- [x] **Review the `IAClassLibrary v2.0.23 → v2.5.0` bump in Fiji.** Done
+      2026-12-05 by A/B (4.0.32 vs 4.0.35, same macro/preset/input): every text
+      output, TIFF and `labels.zip` entry is identical, so no output change.
+      See `REVISION_LOG.md`.
+- [ ] **Fix `Batch Analysis` skipping `finishAnalysis()`** (found by the batch
+      smoke test): batch runs write no `parameters.json`/`README.md` and none of
+      the five `TrajectoryAnalysis` tables. Pre-existing since `4.0.6`.
+- [ ] **Smoke-test `Analyse TrackMate File` and the interactive GUI path** in
+      Fiji (manual: neither can be driven by a macro).
+- [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`
+      manifest can't be regenerated because its preset/seed were never
+      recorded. Commit a baseline preset (and macro) next to the manifest, and
+      regenerate the manifest from it.
 - [ ] **Create the ADAPT Fiji update site** on imagej.net (manual), declaring
       the update sites it depends on (MorphoLibJ / `IJPB-plugins`; TrackMate,
       Bio-Formats and Jackson come with core Fiji), and add the `UPDATE_USER` /

@@ -98,9 +98,9 @@ output has been restructured into a cleaner, more portable layout.
 
 ### Known issues
 
-- During segmentation the Log window shows `ParticleAnalyzer: threshold not set;
-  assumed to be 0-0` once per frame. It comes from a library routine and does
-  not affect results; it will be removed in a future release.
+- During segmentation the Log window may show `ParticleAnalyzer: threshold not
+  set; assumed to be 0-0`. It comes from a library routine and does not affect
+  results; it will be removed in a future release.
 - The cytosol channel is converted to 8-bit before segmentation. Two library
   routines rely on this, so segmentation and velocity are computed on the 8-bit
   version of 16-bit inputs.

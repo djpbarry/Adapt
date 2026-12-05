@@ -56,7 +56,42 @@ stale `v2.0.23` / 28-test references were updated. `RELEASE_NOTES.md` gained a
 "Known issues" section (G7 log message — confirmed still present in `v2.5.0` —
 and the 8-bit cytosol conversion).
 
-Lesson: run `mvnw verify` before committing a dependency bump, not after. javac
+**`v2.5.0` output review (same day).** The committed `blebbing_cell` baseline
+could not be reproduced (the parameters and seed used to make it were never
+recorded, and its run output is gitignored), so the bump was checked A/B
+instead: the same macro (`run("Analyse Movie", ...)`), preset (the shipped
+example with bleb detection and signal distribution on, plots off) and input
+(`blebbing_cell`, Z/T swapped to Z=1, T=500) were run in Fiji on 4.0.32
+(`v2.0.23`, built from `5aa00c5`) and 4.0.35 (`v2.5.0`).
+
+- All 16 deterministic text outputs are byte-identical (`BASELINE_PASS`
+  against a manifest computed from the 4.0.32 run).
+- All 10 TIFF outputs are byte-identical; `labels.zip` has the same 20 ROI
+  entries in the same order with the same CRCs (only zip timestamps differ).
+- Neither log has errors. The G7 `threshold not set` message did not appear
+  in either run.
+- `bin\smoke-test-fiji.cmd`: `ALL_ADAPT_PLUGINS_LOADABLE`.
+
+Conclusion: the `v2.0.23 → v2.5.0` bump does not change ADAPT's results.
+
+**Bug found by the batch smoke test (pre-existing, not from the bump).**
+`Batch Analysis` (macro and GUI) calls `analyse()`, which in batch mode returns
+`runPipeline()` directly and never reaches `finishAnalysis()`. So batch runs
+write **no `parameters.json`/`README.md` and none of the five
+`TrajectoryAnalysis` tables** (`instantaneous_velocities`,
+`mean_square_displacements`, `mean_velocities`, `run_lengths`,
+`spider_plot_data`). The 10 files batch does write match the single-movie run
+exactly. Introduced in `d3a93b1` (non-modal GUI, `4.0.6`), when the trajectory
+analysis and manifest moved into `finishAnalysis()`. Not yet fixed.
+
+Not covered: `Analyse TrackMate File` (it needs a file dialog, so it can't be
+driven by a macro) and the interactive GUI path.
+
+Lesson: run `mvnw verify` before committing a dependency bump, not after.
+Record the exact preset and seed used to make an output baseline, and keep the
+preset next to the manifest, or the baseline can't be reproduced later. Smoke
+tests should cover every entry point: the batch gap went unnoticed for 30
+versions because only single-movie output was baselined. javac
 reports only the first missing abstract method per class, so read the new base
 class rather than fixing errors one compile at a time.
 
