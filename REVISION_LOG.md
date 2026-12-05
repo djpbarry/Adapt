@@ -49,7 +49,24 @@ because batch never set two fields that the single-movie and TrackMate paths do:
   now sets it before each file, so the log reports each file's duration.
 
 Single-movie and TrackMate output are unchanged, so the `blebbing_cell` baseline
-is not affected. 31/31 green; not yet re-run in Fiji.
+is not affected. 31/31 green.
+
+**Fiji check.** `bin\install-to-fiji.cmd` then `bin\smoke-test-fiji.cmd`
+(`ALL_ADAPT_PLUGINS_LOADABLE`). Then a batch macro run: `blebbing_cell`, opened
+as in `macros/Test_Macro.ijm` (Z/T swapped, Z=1, T=500), was split into
+single-channel `cyto/` (C2) and `sig/` (C1) stacks, and
+`run("Batch Analysis", "params=test_data/blebbing_cell/params.json cytodir=… sigdir=… output=…")`
+was run on them. The output now has `parameters.json` and `README.md` at the
+root, and `instantaneous_velocities`, `mean_square_displacements`,
+`mean_velocities`, `run_lengths` and `spider_plot_data` in `tables/`, alongside
+the files batch already wrote. The log shows the trajectory analysis running,
+a per-file duration (`00:02:20`) and no errors. These outputs were not compared
+byte for byte with a single-movie run.
+
+Also found: the JDK in the gitignored `bin\local-env.cmd`
+(`jdk-21.0.12.101-hotspot`) had been removed by a Temurin update, which broke
+the `bin\` scripts. It now points to `jdk-21.0.13.9-hotspot`, as does
+`AGENTS.md`.
 
 Version bumped to `4.0.36`.
 

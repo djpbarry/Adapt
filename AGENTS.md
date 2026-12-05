@@ -22,7 +22,7 @@ libraries first, not this repo.
 
 - **Build + verify:** `mvnw verify` (Maven wrapper; on Windows use `mvnw.cmd`).
   - Requires **JDK 21+** on `JAVA_HOME` (Temurin 21 at
-    `C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot` is the local
+    `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot` is the local
     setup). Compile target is **Java 21** (`scijava.jvm.version=21`, parent
     `pom-scijava:45.1.0`).
   - Local Maven install (only needed if bypassing the wrapper):

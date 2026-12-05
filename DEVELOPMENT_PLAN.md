@@ -1162,11 +1162,11 @@ verification and release mechanics.
       2026-12-05 by A/B (4.0.32 vs 4.0.35, same macro/preset/input): every text
       output, TIFF and `labels.zip` entry is identical, so no output change.
       See `REVISION_LOG.md`.
-- [ ] **Fix `Batch Analysis` skipping `finishAnalysis()`** (found by the batch
+- [x] **Fix `Batch Analysis` skipping `finishAnalysis()`** (found by the batch
       smoke test): batch runs write no `parameters.json`/`README.md` and none of
       the five `TrajectoryAnalysis` tables. Pre-existing since `4.0.6`.
-      **Code fixed in `4.0.36`** (31/31 green; see `REVISION_LOG.md`). Tick
-      once a batch smoke test in Fiji confirms the extra files are written.
+      Fixed in `4.0.36` and confirmed 2026-12-05 by a batch macro run in Fiji
+      (all 7 missing files now written; see `REVISION_LOG.md`).
 - [ ] **Smoke-test `Analyse TrackMate File` and the interactive GUI path** in
       Fiji (manual: neither can be driven by a macro).
 - [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`
