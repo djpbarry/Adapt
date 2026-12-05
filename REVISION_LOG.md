@@ -72,12 +72,13 @@ and the log shows no exceptions (duration `00:04:33`). Every text output is
 byte-identical to the batch macro run above, apart from `parameters.json` (see
 below). Findings:
 
-- **`parameters.json` depends on the entry path.** The GUI writes
-  `"Frames per Minute" : "60"` (the text field as typed); the macro paths write
-  `"60.0"` (`ParameterProperties` formats the double). Results are unaffected,
-  but a GUI run and its recorded macro produce different `parameters.json`
-  bytes, and the H5 baseline hashes that file. Make and check the baseline
-  through the same path (blocker #4).
+- **GUI `parameters.json` records field text as typed.** This run wrote
+  `"Frames per Minute" : "60"`, where the macro paths (`ParameterProperties`
+  formatting the double) and the GUI after Load Preset both write `"60.0"`. The
+  field was most likely retyped while restoring it after the validation check
+  (A.6). Part B (preset loaded, field untouched) wrote `"60.0"`. Results are
+  unaffected, but the H5 baseline hashes `parameters.json`, so make and check
+  baselines with the macro (blocker #4), not by hand in the GUI.
 - **The recorder captures ADAPT's internal ImageJ calls.** Besides the correct
   `run("Analyse Movie", "params=… cytosol=2 signal=1 output=…")`, the recording
   also contains `setOption("ScaleConversions", true)`,
@@ -85,14 +86,32 @@ below). Findings:
   `selectImage("blebbing_cell.ome.tiff")`, which are run from the analysis
   thread while the recorder is open. This was already present in `4.0.31` (see
   the untracked `macros/Recorded_Macro.ijm`). Replaying the raw recording may
-  fail on `selectImage("Mask of ")`; not yet tried.
+  fail on `selectImage("Mask of ")`; not yet tried. Decision (Dave): ship it as
+  a known issue in `RELEASE_NOTES.md`; the fix is deferred until after the
+  release.
 - **G7 `ParticleAnalyzer: threshold not set` appeared once per frame** in this
   GUI run, but not in the batch macro run or the earlier macro A/B runs. So it
   depends on ImageJ state (likely batch mode or the "Black background"
   setting), not on the input. It is still a known issue.
 
-Still to do for #3: the cancel check (A.9), `Analyse TrackMate File` (B) and
-interactive `Batch Analysis` (C).
+**`Analyse TrackMate File` smoke test (#3 part B; Dave, same day).** The
+session XML was made in TrackMate 8.1.6 on the same movie: Thresholding detector
+on channel 2 (threshold 71, *Simplify contours* on), area filter, Simple Sparse
+LAP tracker, track filter on spot count. Running it through *Analyse TrackMate
+File* (cytosol 2, signal 1, same preset) gave a complete output set (root
+manifest, `images/`, 12 tables). The boundaries are TrackMate's contours, not
+the circle fallback: radius from centroid at frame 0 is 66.8–92.0 px (ADAPT's
+own segmentation is 62.5–90.7 px), with 728 vs 724 points. The values differ
+slightly from part A, as expected for a different segmentation (e.g.
+`run_lengths`, `blebs`), and `trajectories.csv` starts identically.
+
+An **empty output folder** (`blebbing_cell.ome_Output_(1)`, only empty
+`images/` and `tables/`) was left from an earlier attempt in the same session.
+`analyse()` (single-movie and TrackMate) creates the output folders before the
+dialog opens, so an attempt that doesn't reach Run leaves an empty, numbered
+folder behind. This is minor (cosmetic only).
+
+Still to do for #3: the cancel check (A.9) and interactive `Batch Analysis` (C).
 
 Also found: the JDK in the gitignored `bin\local-env.cmd`
 (`jdk-21.0.12.101-hotspot`) had been removed by a Temurin update, which broke

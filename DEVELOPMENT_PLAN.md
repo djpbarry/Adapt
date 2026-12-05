@@ -1196,13 +1196,21 @@ verification and release mechanics.
   (G7, upstream; not fixed in `v2.5.0`).
 - The cytosol channel is converted to 8-bit before segmentation, which two
   library methods depend on (see "Known issue — 8-bit cyto conversion").
+- The macro recorder also captures ADAPT's internal ImageJ calls
+  (`setOption`, `selectImage("Mask of ")`, `roiManager("Save", …)`) after the
+  `run("Analyse Movie", …)` line, because they run on the analysis thread
+  while the recorder is open (found in the #3 smoke test; present since at
+  least `4.0.31`). Decided 2026-12-05 to ship it as a known issue. Likely fix:
+  pause recording during the analysis.
 
 **Deferred until after the release:** `BlebAnalyser` tests (A3), binary/
 `labels.zip` normalisation in the baseline check (H5), lint/format tooling (A5),
 logging wrapper and input pre-flight checks (A6.2/A6.3), in-product help links
 and consistent exit messages (B2.1/B2.3), external-mask import (E1/M8), the
-TrackMate module (D2), GEFF export (F2), SciJava wrappers (I2), and the G7
-upstream fix.
+TrackMate module (D2), GEFF export (F2), SciJava wrappers (I2), the G7
+upstream fix, the macro-recorder noise fix, and not creating output folders
+until Run is clicked (an abandoned dialog currently leaves an empty numbered
+folder).
 
 ## M4 + B2a — ordered work breakdown
 

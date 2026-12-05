@@ -109,3 +109,8 @@ output has been restructured into a cleaner, more portable layout.
 - The cytosol channel is converted to 8-bit before segmentation. Two library
   routines rely on this, so segmentation and velocity are computed on the 8-bit
   version of 16-bit inputs.
+- With the macro recorder open, a GUI Run records the correct
+  `run("Analyse Movie", ...)` line, followed by several lines from ADAPT's own
+  processing (e.g. `selectImage("Mask of ")`, `roiManager("Save", ...)`).
+  Delete everything after the `run("Analyse Movie", ...)` line before replaying
+  the macro.
