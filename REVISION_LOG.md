@@ -63,6 +63,37 @@ the files batch already wrote. The log shows the trajectory analysis running,
 a per-file duration (`00:02:20`) and no errors. These outputs were not compared
 byte for byte with a single-movie run.
 
+**Interactive `Analyse Movie` smoke test (release blocker #3, part A, steps
+1–8; Dave, same day, `4.0.36`).** Covered the dialog, channel selection,
+Load Preset, Preview overlay, range validation, Run with progress and the macro
+recorder, all on `blebbing_cell` (cytosol 2, signal 1, `test_data/blebbing_cell/params.json`).
+All passed. The output set is complete (root manifest, `images/`, 12 tables)
+and the log shows no exceptions (duration `00:04:33`). Every text output is
+byte-identical to the batch macro run above, apart from `parameters.json` (see
+below). Findings:
+
+- **`parameters.json` depends on the entry path.** The GUI writes
+  `"Frames per Minute" : "60"` (the text field as typed); the macro paths write
+  `"60.0"` (`ParameterProperties` formats the double). Results are unaffected,
+  but a GUI run and its recorded macro produce different `parameters.json`
+  bytes, and the H5 baseline hashes that file. Make and check the baseline
+  through the same path (blocker #4).
+- **The recorder captures ADAPT's internal ImageJ calls.** Besides the correct
+  `run("Analyse Movie", "params=… cytosol=2 signal=1 output=…")`, the recording
+  also contains `setOption("ScaleConversions", true)`,
+  `selectImage("Mask of ")` (twice), `roiManager("Save", ".../labels.zip")` and
+  `selectImage("blebbing_cell.ome.tiff")`, which are run from the analysis
+  thread while the recorder is open. This was already present in `4.0.31` (see
+  the untracked `macros/Recorded_Macro.ijm`). Replaying the raw recording may
+  fail on `selectImage("Mask of ")`; not yet tried.
+- **G7 `ParticleAnalyzer: threshold not set` appeared once per frame** in this
+  GUI run, but not in the batch macro run or the earlier macro A/B runs. So it
+  depends on ImageJ state (likely batch mode or the "Black background"
+  setting), not on the input. It is still a known issue.
+
+Still to do for #3: the cancel check (A.9), `Analyse TrackMate File` (B) and
+interactive `Batch Analysis` (C).
+
 Also found: the JDK in the gitignored `bin\local-env.cmd`
 (`jdk-21.0.12.101-hotspot`) had been removed by a Temurin update, which broke
 the `bin\` scripts. It now points to `jdk-21.0.13.9-hotspot`, as does
