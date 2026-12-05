@@ -12,7 +12,7 @@ visualisations.
 
 The heavy lifting (segmentation, curvature analysis, trajectory analysis,
 Bio-Formats I/O, `UserVariables` parameters) is done by two external
-dependencies pulled from JitPack (`IAClassLibrary` `v2.0.23` and `TrackerLibrary`
+dependencies pulled from JitPack (`IAClassLibrary` `v2.5.0` and `TrackerLibrary`
 `v4.0.8`, both under `com.github.djpbarry`, pinned to tagged releases). ADAPT
 also contains substantial in-repo domain logic, so it is not purely
 orchestration/glue. When searching for how a step actually works, look at these
@@ -46,10 +46,10 @@ libraries first, not this repo.
   `bin/smoke-test-fiji.cmd` stage/launch/test the plugin in a local Fiji.
   Machine-specific `FIJI_DIR`/`JAVA_HOME` live in `bin/local-env.cmd`
   (gitignored; template is `bin/local-env.cmd.example`).
-- **JUnit 5 unit tests** exist (28 tests across `Analyse_BatchReadParamsTest`,
+- **JUnit 5 unit tests** exist (31 tests across `Analyse_BatchReadParamsTest`,
   `CurveMapAnalyserTest`, `FluorescenceDistAnalyserTest`,
-  `CellTableAccumulatorTest`, `TrackMateImporterTest`, `MacroArgumentsTest`, and
-  `ParameterPropertiesTest`), but there is **no lint/format tooling**.
+  `CellTableAccumulatorTest`, `TrackMateImporterTest`, `MacroArgumentsTest`,
+  `ParameterPropertiesTest`, and `UltrackCsvWriterTest`), but there is **no lint/format tooling**.
   Verification is `mvn verify` (compile + tests) plus manual runs in Fiji. Test
   data ships as extracted `.ome.tiff` stacks under `test_data/` (Git
   LFS-tracked); ADAPT output trees are gitignored.
@@ -119,7 +119,10 @@ prefixes you'll see in imports:
   - `CsvWriter` writes UTF-8 CSV; `ParameterWriter` writes the `parameters.json`
     + `README.md` manifest (replacing the external `PropertyWriter`);
     `CellTableAccumulator` merges per-cell rows into the tidy `tables/`
-    `velocity.csv`/`boundary.csv`/`blebs.csv` with `cell_id`/`bleb_id` columns.
+    `velocity.csv`/`boundary.csv`/`blebs.csv` with `cell_id`/`bleb_id` columns;
+    `UltrackCsvWriter` exports trajectories as `tracks.csv` in the Ultrack CSV
+    format (`track_id, t, z, y, x, parent_track_id`) for viewing in inTRACKtive
+    (called from `Analyse_Movie`; one non-dividing track per cell, `z = 0`).
 - **`visualisation/`** — `MultiThreadedVisualisationGenerator` + per-frame
   `RunnableVisualisationGenerator`; renders velocity/curvature overlays into
   per-frame `FloatProcessor`s (one task per frame), then assembles them into the
