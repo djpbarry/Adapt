@@ -295,7 +295,9 @@ public class Analyse_Movie extends NotificationThread implements PlugIn {
             gui.setVisible(true);
             return true;
         }
-        return runPipeline();
+        // Protrusion sub-analyses only need the pipeline; batch runs (one call
+        // per file) also need the trajectory analysis and output manifest.
+        return protMode ? runPipeline() : finishAnalysis();
     }
 
     /**
@@ -381,14 +383,21 @@ public class Analyse_Movie extends NotificationThread implements PlugIn {
         return true;
     }
 
-    protected void finishAnalysis() {
+    /**
+     * Runs the pipeline, then the trajectory analysis, and writes the
+     * {@code parameters.json}/{@code README.md} manifest. Requires
+     * {@link #props} and {@link #startTime} to be set.
+     *
+     * @return {@code true} if the pipeline completed (not failed or cancelled)
+     */
+    protected boolean finishAnalysis() {
         if (!runPipeline()) {
             if (cancelled) {
                 IJ.showStatus(TITLE + " cancelled.");
                 IJ.log("Analysis cancelled by user.");
             }
             restoreInputImage();
-            return;
+            return false;
         }
         TrajectoryAnalysis ta = new TrajectoryAnalysis(0.0, 0.0, uv.getTimeRes() / 60.0, 0, false, false, false, true, false, new int[]{3, 4, 0, 2});
         ta.run(String.format("%s%s%s", popDir.getAbsolutePath(), File.separator, TRAJ_FILE_NAME));
@@ -401,6 +410,7 @@ public class Analyse_Movie extends NotificationThread implements PlugIn {
         IJ.showStatus(TITLE + " done.");
         IJ.log(Time.getDurationAsString(startTime));
         restoreInputImage();
+        return true;
     }
 
     private void restoreInputImage() {

@@ -1165,6 +1165,8 @@ verification and release mechanics.
 - [ ] **Fix `Batch Analysis` skipping `finishAnalysis()`** (found by the batch
       smoke test): batch runs write no `parameters.json`/`README.md` and none of
       the five `TrajectoryAnalysis` tables. Pre-existing since `4.0.6`.
+      **Code fixed in `4.0.36`** (31/31 green; see `REVISION_LOG.md`). Tick
+      once a batch smoke test in Fiji confirms the extra files are written.
 - [ ] **Smoke-test `Analyse TrackMate File` and the interactive GUI path** in
       Fiji (manual: neither can be driven by a macro).
 - [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`

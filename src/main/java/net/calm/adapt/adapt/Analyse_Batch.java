@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.*;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Properties;
 
@@ -113,6 +114,7 @@ public class Analyse_Batch extends Analyse_Movie {
             GUI gui = new GUI(null, false, TITLE, stacks, roi, null, null);
             gui.setOnRun(() -> {
                 uv = gui.getUv();
+                props = gui.getProperties();
                 new Thread(this::runBatch).start();
             });
             gui.setVisible(true);
@@ -160,6 +162,7 @@ public class Analyse_Batch extends Analyse_Movie {
         if (!ParameterValidator.validate(uv)) {
             return;
         }
+        props = ParameterProperties.fromUserVariables(uv);
         String cytoDir = args.get("cytodir");
         if (cytoDir == null) {
             IJ.error("Macro mode requires a 'cytodir=' directory.");
@@ -208,6 +211,7 @@ public class Analyse_Batch extends Analyse_Movie {
             if (!prepareBatchStacks(f)) {
                 continue;
             }
+            startTime = LocalDateTime.now();
             try {
                 analyse(cytoImageFiles[f].getName());
             } catch (Exception e) {

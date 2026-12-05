@@ -86,6 +86,11 @@ output has been restructured into a cleaner, more portable layout.
 ### Bug fixes
 
 - Fixed the preview hiding the source image windows during automatic seeding.
+- **`Batch Analysis` now writes complete output.** Each image's output folder
+  now includes `parameters.json`, `README.md` and the trajectory tables
+  (`instantaneous_velocities`, `mean_square_displacements`, `mean_velocities`,
+  `run_lengths`, `spider_plot_data`), as `Analyse Movie` already did.
+  Previously batch runs left these out.
 - **Signed curvature restored.** The upstream `CurveAnalyser.calcCurvature()`
   returns unsigned Menger curvature (`1/R`), so no boundary point ever
   registered as a negative-curvature minimum — which broke curvature-extrema

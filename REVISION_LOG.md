@@ -27,6 +27,39 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-05 — Fix `Batch Analysis` skipping `finishAnalysis()`
+
+Fixes the batch bug recorded in the entry below (release-checklist blocker).
+`Analyse_Movie.analyse()` now ends with
+`return protMode ? runPipeline() : finishAnalysis();`, so each batch file gets
+the `TrajectoryAnalysis` tables and the `parameters.json`/`README.md` manifest.
+Protrusion sub-analyses (`RunnableOutputGenerator`) still call only
+`runPipeline()`. `finishAnalysis()` now returns `boolean`; the existing
+`new Thread(this::finishAnalysis)` and `runMacro()` call sites are unchanged.
+
+Just calling `finishAnalysis()` from batch would have crashed every file,
+because batch never set two fields that the single-movie and TrackMate paths do:
+
+- `props` was `null`, so `ParameterWriter.saveParameters()` would throw a
+  `NullPointerException`, which the `IOException` catch doesn't catch. Batch now
+  sets it from `gui.getProperties()` (GUI) or
+  `ParameterProperties.fromUserVariables(uv)` (macro), as single-movie does.
+- `startTime` was `null` (`Analyse_Batch.run()` overrides `run()` without
+  calling the parent), so `Time.getDurationAsString(null)` would throw. Batch
+  now sets it before each file, so the log reports each file's duration.
+
+Single-movie and TrackMate output are unchanged, so the `blebbing_cell` baseline
+is not affected. 31/31 green; not yet re-run in Fiji.
+
+Version bumped to `4.0.36`.
+
+Lesson: when a method gains new duties (here `finishAnalysis()` in `4.0.6`),
+check every entry point that should reach it, along with the state it relies
+on. Subclasses that override `run()` without calling the parent skip the
+parent's set-up.
+
+---
+
 ## 2026-12-05 — Adapt to the `IAClassLibrary` `v2.5.0` `MultiThreadedProcess` contract
 
 The bump from `IAClassLibrary` `v2.0.23` to `v2.5.0` (`d9e8f6a`) broke
@@ -82,7 +115,8 @@ write **no `parameters.json`/`README.md` and none of the five
 `mean_square_displacements`, `mean_velocities`, `run_lengths`,
 `spider_plot_data`). The 10 files batch does write match the single-movie run
 exactly. Introduced in `d3a93b1` (non-modal GUI, `4.0.6`), when the trajectory
-analysis and manifest moved into `finishAnalysis()`. Not yet fixed.
+analysis and manifest moved into `finishAnalysis()`. Fixed in `4.0.36` (see
+the entry above).
 
 Not covered: `Analyse TrackMate File` (it needs a file dialog, so it can't be
 driven by a macro) and the interactive GUI path.

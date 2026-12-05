@@ -57,9 +57,16 @@ Control flow:
 ```
 Analyse_Movie.run() / Analyse_Batch.run()
   → analyse() (non-modal GUI + setOnRun callback)
-  → runPipeline() → MultiThreadedOutputGenerator
-  → (optional) MultiThreadedVisualisationGenerator
+  → finishAnalysis()
+      → runPipeline() → MultiThreadedOutputGenerator
+      → (optional) MultiThreadedVisualisationGenerator
+      → TrajectoryAnalysis + parameters.json / README.md
 ```
+
+Single-movie, batch (once per file), TrackMate and macro runs all go through
+`finishAnalysis()`. Protrusion sub-analyses (a new `Analyse_Movie` in
+`protMode`, created per cell by `RunnableOutputGenerator`) call only
+`runPipeline()`.
 
 ## Concurrency
 
