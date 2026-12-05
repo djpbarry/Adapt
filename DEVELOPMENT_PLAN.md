@@ -1154,8 +1154,10 @@ verification and release mechanics.
 
 **Blockers (in order):**
 
-- [ ] **Push and get CI green.** The `IAClassLibrary v2.5.0` bump (`d9e8f6a`)
-      broke compilation; the fix (`4.0.35`) must be pushed with it.
+- [x] **Push and get CI green.** The `IAClassLibrary v2.5.0` bump (`d9e8f6a`)
+      broke compilation; the fix (`4.0.35`, `28e03c4`) was pushed with it. Done
+      2026-12-05: CI runs 96–97 failed on the break, and runs 98–100 (`28e03c4`
+      through `7cb045a`) are green.
 - [x] **Review the `IAClassLibrary v2.0.23 → v2.5.0` bump in Fiji.** Done
       2026-12-05 by A/B (4.0.32 vs 4.0.35, same macro/preset/input): every text
       output, TIFF and `labels.zip` entry is identical, so no output change.
