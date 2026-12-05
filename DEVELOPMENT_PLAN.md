@@ -28,8 +28,9 @@ not drift stale behind the code.
 - The heavy lifting — segmentation (`RegionGrower`), curvature computation,
   particle/trajectory tracking (`TrajectoryAnalysis`, `TrajectoryBuilder`),
   Bio-Formats I/O, and CSV writing — lives in two external libraries pulled
-  from JitPack: `IAClassLibrary` `v2.0.23` and `TrackerLibrary` `v4.0.8` (tagged
-  releases). ADAPT also contains substantial in-repo domain logic
+  from JitPack: `IAClassLibrary` `v2.5.0` and `TrackerLibrary` `v4.0.8` (tagged
+  releases; `IAClassLibrary` moved from `v2.0.23` to `v2.5.0` on 2026-12-05 —
+  output review pending, see "Release checklist"). ADAPT also contains substantial in-repo domain logic
   (protrusion/bleb/fluorescence analysis and cell-trajectory extraction), so it
   is not purely orchestration/glue.
 - The build is Maven 3 with `org.scijava:pom-scijava:45.1.0` as parent, targeting
@@ -40,7 +41,7 @@ not drift stale behind the code.
   suffix (sibling convention — see `IAClassLibrary`'s `development` branch), and
   releases are tagged `vX.Y.Z` via `maven-release-plugin`. Bump the version as
   development progresses.
-- JUnit 5 unit tests exist (28 across eight classes); there is **no lint/format
+- JUnit 5 unit tests exist (31 across eight classes); there is **no lint/format
   tooling**. A `.gitignore` (and `.gitattributes`) have been added.
 - The GUI is a hand-managed `GridBagLayout` `JDialog` (`ui/GUI.java`; the
   NetBeans `GUI.form` was removed in M5 step 3). `UserVariables UV` is a
@@ -72,7 +73,9 @@ not drift stale behind the code.
 ### A2. Fix the dependency pinning problem
 
 1. ✔ Done: `IAClassLibrary` → `v2.0.23`, `TrackerLibrary` → `v4.0.8` (tagged,
-   Javadoc-published; re-pinned again 2026-10-05). ✔ `AdaptDataProcessing`
+   Javadoc-published; re-pinned again 2026-10-05). `IAClassLibrary` later bumped
+   to `v2.5.0` (2026-12-05, `d9e8f6a`); its new `MultiThreadedProcess` contract
+   required a compile fix in `4.0.35` (see `REVISION_LOG.md`). ✔ `AdaptDataProcessing`
    removed (deprecated/obsolete — its README recommends Python); the
    `Bleb_Data_Analysis` plugin was retired with it.
 
@@ -766,8 +769,8 @@ over Ultrack CSV. Only if Ultrack CSV proves insufficient.
 
 ## Phase G — Upstream dependency hygiene (do first)
 
-> **Status: complete.** `IAClassLibrary` (`v2.0.23`) and `TrackerLibrary`
-> (`v4.0.8`) are modernised and tagged (GPL-3.0-or-later, Java
+> **Status: complete.** `IAClassLibrary` (`v2.0.23`, since bumped to `v2.5.0`)
+> and `TrackerLibrary` (`v4.0.8`) are modernised and tagged (GPL-3.0-or-later, Java
 > 21, Maven wrapper, Javadoc published). `AdaptDataProcessing` was **removed**
 > (deprecated/obsolete — its README recommends Python); the `Bleb_Data_Analysis`
 > plugin and the inline `DataFileAverager` call were retired with it. See
@@ -850,6 +853,11 @@ Fix (one line, in `getSeedPoints`): add
 `analyzeDetections(null, binary, analyzer);` — the same pattern ADAPT already
 applies in its own `detectSeedPoints()` and `getMorphologyData()`. Requires a
 small IAClassLibrary release (`v2.0.24`).
+
+*(Checked 2026-12-05: still **not** fixed in `IAClassLibrary v2.5.0` —
+`getSeedPoints()` still calls `analyzeDetections(null, binary, analyzer)` with no
+threshold set. Harmless, but users see the message once per frame; listed as a
+known issue in `RELEASE_NOTES.md` until fixed upstream.)*
 
 ---
 
@@ -1086,6 +1094,9 @@ decision is made.
    hand-managed layout, parameter presets, progress/cancel. (Phase B1 — see the
    "B1 execution plan (M5)" above.) — **all 8 steps done (2026-10-08).**
 6. **M6 — Distribution:** update site, semver, in-product help links. (Phase B3)
+   — **not started; the update site and B3a release workflow are release
+   blockers (see "Release checklist"). In-product help links (B2.1) can follow
+   the release.**
 7. **M7 — TrackMate interop:** Stage-1 bridge (Phase D1). First release ships
    **import-only** (parse TrackMate XML → `CellData` → protrusion analysis, see
    D1a); export and the Stage-2 `TrackAnalyzer` module come later.
@@ -1110,6 +1121,8 @@ decision is made.
     `ParameterProperties`, `runMacro()`/`runBatchMacro()` macro paths, the GUI
     `Recorder` hook, the record-and-replay smoke test, and the docs are all in.
     Version `4.0.31`; 28/28 tests green.**
+13. **M13 — First public release (`v4.0.x`):** see "Release checklist" below.
+    — **in progress (2026-12-05).**
 
 Each milestone is independently shippable and testable; M1–M3 can proceed in
 parallel. Package renaming (Q4) should be done early in M4 before it cascades
@@ -1121,7 +1134,8 @@ Stage-1 macro entry points are independent of Phases D–F and can land at any
 point; its Stage-2 SciJava wrappers depend on the H0 framework decision.
 
 **M10 (Phase G) is done.** The two upstream libraries are tagged
-(`IAClassLibrary v2.0.23`, `TrackerLibrary v4.0.8`) and re-pointed; the obsolete
+(`IAClassLibrary v2.0.23` — since bumped to `v2.5.0` — and `TrackerLibrary
+v4.0.8`) and re-pointed; the obsolete
 `AdaptDataProcessing` was dropped (along with the `Bleb_Data_Analysis` plugin).
 Java 21 + TrackMate 8 are in place.
 
@@ -1131,6 +1145,54 @@ in Fiji before it is considered done. The plugin is installed, the H2 live smoke
 test has passed, and the H5 baseline tooling + manifest are committed
 (`bin/compute-baseline.cmd`, `bin/verify-baseline.cmd`,
 `test_data/baselines/*.sha256`).
+
+## Release checklist (M13 — first public release)
+
+Status as of 2026-12-05 (`4.0.35`). The feature scope for the first release
+(M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
+verification and release mechanics.
+
+**Blockers (in order):**
+
+- [ ] **Push and get CI green.** The `IAClassLibrary v2.5.0` bump (`d9e8f6a`)
+      broke compilation; the fix (`4.0.35`) must be pushed with it.
+- [ ] **Review the `IAClassLibrary v2.0.23 → v2.5.0` bump in Fiji.** So far only
+      compile + 31/31 unit tests are proven. Run `bin\verify-baseline.cmd` and the
+      H2 smoke test (`Analyse Movie`, `Batch Analysis`, `Analyse TrackMate File`,
+      macro replay). Per the H5 baseline rule, any output differences must be
+      reviewed and explained before regenerating the baseline with
+      `bin\compute-baseline.cmd`. Record the outcome in `REVISION_LOG.md`, and add
+      any user-visible changes to `RELEASE_NOTES.md`.
+- [ ] **Create the ADAPT Fiji update site** on imagej.net (manual), declaring
+      the update sites it depends on (MorphoLibJ / `IJPB-plugins`; TrackMate,
+      Bio-Formats and Jackson come with core Fiji), and add the `UPDATE_USER` /
+      `UPDATE_PASS` repo secrets. `docs/getting_started.md` already tells users
+      to install from the update site.
+- [ ] **Implement B3a** (`.github/workflows/release.yml`): on `v*` tags, build
+      with JDK 21 and upload the plugin jar plus `IAClassLibrary` and
+      `TrackerLibrary` jars (see B3a for the `upload-complete-site` caveat).
+- [ ] **ReadTheDocs (C1.3, manual):** connect the repo in the RTD dashboard and
+      confirm `https://adapt.readthedocs.io/` builds; paste the redirect into
+      the GitHub wiki `Home` page.
+- [ ] **Finalise `RELEASE_NOTES.md`:** replace "Unreleased" with the version
+      and date.
+- [ ] **Tag with `maven-release-plugin`** (`v@{project.version}`). Decision 7's
+      "`v4.0.1`" is stale: the tag will carry whatever `pom.xml` holds at
+      release time.
+
+**Known issues to ship with (documented in `RELEASE_NOTES.md`):**
+
+- Spurious `ParticleAnalyzer: threshold not set` log line during segmentation
+  (G7, upstream; not fixed in `v2.5.0`).
+- The cytosol channel is converted to 8-bit before segmentation, which two
+  library methods depend on (see "Known issue — 8-bit cyto conversion").
+
+**Deferred until after the release:** `BlebAnalyser` tests (A3), binary/
+`labels.zip` normalisation in the baseline check (H5), lint/format tooling (A5),
+logging wrapper and input pre-flight checks (A6.2/A6.3), in-product help links
+and consistent exit messages (B2.1/B2.3), external-mask import (E1/M8), the
+TrackMate module (D2), GEFF export (F2), SciJava wrappers (I2), and the G7
+upstream fix.
 
 ## M4 + B2a — ordered work breakdown
 
@@ -1260,3 +1322,5 @@ input for the phases above.
    breaking changes (output restructure, `params.json`, single-hyperstack input)
    do not warrant `v5`. The maintainer notes a `-SNAPSHOT` during development
    would have been cleaner, but the decision is to ship `v4`.)*
+   *(Note 2026-12-05: `pom.xml` is now at `4.0.35`, so the first tag will be
+   `v4.0.<n>` for whatever version `pom.xml` holds at release, not `v4.0.1`.)*

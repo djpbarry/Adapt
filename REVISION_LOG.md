@@ -49,6 +49,13 @@ does not reference `MultiThreadedProcess`. 31/31 green.
 
 Version bumped to `4.0.35`.
 
+Same day: `DEVELOPMENT_PLAN.md` gained a "Release checklist (M13)" section
+recording what remains before the first public release (CI, a Fiji/baseline
+review of the `v2.5.0` bump, update site + B3a workflow, ReadTheDocs, tag), and
+stale `v2.0.23` / 28-test references were updated. `RELEASE_NOTES.md` gained a
+"Known issues" section (G7 log message — confirmed still present in `v2.5.0` —
+and the 8-bit cytosol conversion).
+
 Lesson: run `mvnw verify` before committing a dependency bump, not after. javac
 reports only the first missing abstract method per class, so read the new base
 class rather than fixing errors one compile at a time.

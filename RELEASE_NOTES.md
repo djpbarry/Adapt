@@ -18,6 +18,8 @@ output has been restructured into a cleaner, more portable layout.
 
 - **Java 21** — Fiji must run on a Java 21 runtime.
 - **TrackMate 8** — resolved transitively via the updated `IAClassLibrary`.
+- **Bundled libraries:** `IAClassLibrary` `v2.5.0` and `TrackerLibrary` `v4.0.8`
+  (installed alongside the plugin by the update site).
 - **Update sites:** segmentation requires **MorphoLibJ** (IJPB-plugins); ADAPT
   reports a clear error at launch if it is missing.
 - Existing scripts that referenced the old output paths or column headings will
@@ -93,3 +95,12 @@ output has been restructured into a cleaner, more portable layout.
   now uses units of `1/pixels` rather than degrees, so non-zero thresholds in
   existing `params.json` files should be reviewed; the bundled
   `params.example.json` now uses the default `0.0` ("any concavity").
+
+### Known issues
+
+- During segmentation the Log window shows `ParticleAnalyzer: threshold not set;
+  assumed to be 0-0` once per frame. It comes from a library routine and does
+  not affect results; it will be removed in a future release.
+- The cytosol channel is converted to 8-bit before segmentation. Two library
+  routines rely on this, so segmentation and velocity are computed on the 8-bit
+  version of 16-bit inputs.
