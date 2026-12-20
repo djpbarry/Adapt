@@ -1148,7 +1148,7 @@ test has passed, and the H5 baseline tooling + manifest are committed
 
 ## Release checklist (M13 — first public release)
 
-Status as of 2026-12-05 (`4.0.35`). The feature scope for the first release
+Status as of 2026-12-20 (`4.0.37`). The feature scope for the first release
 (M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
 verification and release mechanics.
 
@@ -1167,8 +1167,10 @@ verification and release mechanics.
       the five `TrajectoryAnalysis` tables. Pre-existing since `4.0.6`.
       Fixed in `4.0.36` and confirmed 2026-12-05 by a batch macro run in Fiji
       (all 7 missing files now written; see `REVISION_LOG.md`).
-- [ ] **Smoke-test `Analyse TrackMate File` and the interactive GUI path** in
-      Fiji (manual: neither can be driven by a macro).
+- [ ] **Finish the manual Fiji smoke test (#3).** Done 2026-12-05 (`4.0.36`):
+      interactive `Analyse Movie` steps A.1–A.8 and `Analyse TrackMate File`
+      (part B), both passed (see `REVISION_LOG.md`). Still to do: the cancel
+      check (A.9) and interactive `Batch Analysis` (part C).
 - [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`
       manifest can't be regenerated because its preset/seed were never
       recorded. Commit a baseline preset (and macro) next to the manifest, and
@@ -1193,7 +1195,9 @@ verification and release mechanics.
 **Known issues to ship with (documented in `RELEASE_NOTES.md`):**
 
 - Spurious `ParticleAnalyzer: threshold not set` log line during segmentation
-  (G7, upstream; not fixed in `v2.5.0`).
+  (G7, upstream; not fixed in `v2.5.0`). It appears once per frame in GUI runs
+  but not in macro runs, so it depends on ImageJ state (likely batch mode or
+  the "Black background" setting).
 - The cytosol channel is converted to 8-bit before segmentation, which two
   library methods depend on (see "Known issue — 8-bit cyto conversion").
 - The macro recorder also captures ADAPT's internal ImageJ calls

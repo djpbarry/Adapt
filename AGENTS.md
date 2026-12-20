@@ -21,9 +21,12 @@ libraries first, not this repo.
 ## Build / test / run
 
 - **Build + verify:** `mvnw verify` (Maven wrapper; on Windows use `mvnw.cmd`).
-  - Requires **JDK 21+** on `JAVA_HOME` (Temurin 21 at
-    `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot` is the local
-    setup). Compile target is **Java 21** (`scijava.jvm.version=21`, parent
+  - Requires **JDK 21+** on `JAVA_HOME` (Temurin 21 locally). The JDK path is
+    machine-specific and changes with Temurin updates, so it is not recorded
+    here: each machine sets it in the gitignored `bin/local-env.cmd` (for the
+    `bin/` scripts) and `.claude/settings.local.json` (for Claude Code). If the
+    `bin/` scripts fail to find Java, check those two files first. Compile
+    target is **Java 21** (`scijava.jvm.version=21`, parent
     `pom-scijava:45.1.0`).
   - Local Maven install (only needed if bypassing the wrapper):
     `C:\Program Files\apache-maven-3.9.16`.

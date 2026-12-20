@@ -27,6 +27,26 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-20 — Machine-agnostic JDK note; release checklist refreshed
+
+- **`AGENTS.md` no longer records a JDK path.** `ce0828d` changed it from
+  `jdk-21.0.12.101-hotspot` to `jdk-21.0.13.9-hotspot` after a Temurin update
+  on one machine, which made it wrong for the other machine (still on
+  21.0.12). The path is machine-specific, so it now lives only in each
+  machine's gitignored `bin/local-env.cmd` and `.claude/settings.local.json`.
+- **Release checklist (`DEVELOPMENT_PLAN.md`):** status line updated to
+  `4.0.37`. The smoke-test item now records what was done on 2026-12-05
+  (A.1–A.8 and the TrackMate part) and names what's left: the cancel check
+  (A.9) and interactive `Batch Analysis` (C). The G7 known-issue bullet notes
+  it appears in GUI runs but not macro runs.
+
+Docs only; no code change. Version bumped to `4.0.37`.
+
+Lesson: keep machine-specific paths out of committed docs when the project is
+developed on more than one machine.
+
+---
+
 ## 2026-12-05 — Fix `Batch Analysis` skipping `finishAnalysis()`
 
 Fixes the batch bug recorded in the entry below (release-checklist blocker).
