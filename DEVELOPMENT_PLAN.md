@@ -471,6 +471,31 @@ TWOMBLI's `.github/workflows/release.yml`). ADAPT-specific decisions:
    `Fiji.app` must contain every jar the site should serve (plugin + both
    siblings) or existing content will be deleted.
 
+**Update site decided (2026-12-20): `CALM`** (<https://sites.imagej.net/CALM/>,
+maintainer David Barry) — the existing Crick facility site, not a new ADAPT
+site. This changes B3a:
+
+- **CALM is shared.** As of 2026-12-20 it serves `giani-3.4.9`,
+  `anamorf-3.0.2`, the old `calm`, Particle Tracker, Template Matching and
+  other plugins alongside ADAPT. So **`upload-complete-site` must not be
+  used** (it would delete them). The workflow must upload only ADAPT's files
+  to the existing site (the updater's per-file `upload` command), and
+  `UPDATE_USER`/`UPDATE_PASS` are the existing CALM upload credentials. Point 4
+  ("created when the update site is set up") no longer applies.
+- **Library clash with the jars already on CALM.** The site serves the old
+  `plugins/adapt-3.0.13.jar`, `plugins/iaclasslibrary-1.0.37.jar` and
+  `plugins/trackerlibrary-3.0.10.jar`; the new build ships
+  `jars/IAClassLibrary-v2.5.0.jar` and `jars/TrackerLibrary-v4.0.8.jar`
+  (different name and folder). Uploading the new jars without obsoleting the
+  old ones leaves two copies of the same classes on users' classpaths.
+  Obsoleting them may break the released **GIANI 3.4.9**, which presumably
+  depends on `iaclasslibrary-1.0.37`. **Decision needed (Dave):** (a) release
+  GIANI on the new libraries at the same time and obsolete the old jars;
+  (b) first test whether GIANI 3.4.9 runs on `IAClassLibrary v2.5.0` /
+  `TrackerLibrary v4.0.8` (if so, obsolete the old jars); or (c) publish
+  ADAPT on a separate site. Recommended: (b) first. `adapt-3.0.13.jar` must be
+  obsoleted either way.
+
 ---
 
 ## Phase C — Documentation (GitHub wiki → ReadTheDocs)
@@ -1178,14 +1203,21 @@ verification and release mechanics.
       manifest can't be regenerated because its preset/seed were never
       recorded. Commit a baseline preset (and macro) next to the manifest, and
       regenerate the manifest from it.
-- [ ] **Create the ADAPT Fiji update site** on imagej.net (manual), declaring
-      the update sites it depends on (MorphoLibJ / `IJPB-plugins`; TrackMate,
-      Bio-Formats and Jackson come with core Fiji), and add the `UPDATE_USER` /
-      `UPDATE_PASS` repo secrets. `docs/getting_started.md` already tells users
-      to install from the update site.
+- [ ] **Update site: `CALM`** (decided 2026-12-20; it already exists and is
+      shared with GIANI and other plugins — see B3a). Add the CALM upload
+      credentials as the `UPDATE_USER` / `UPDATE_PASS` repo secrets.
+      `docs/getting_started.md` now tells users to enable **CALM**.
+- [ ] **Decide the shared-library migration on CALM** (Dave; blocks B3a): the
+      site serves `plugins/iaclasslibrary-1.0.37.jar` and
+      `plugins/trackerlibrary-3.0.10.jar` (likely used by GIANI 3.4.9), and
+      ADAPT ships `jars/IAClassLibrary-v2.5.0.jar` /
+      `jars/TrackerLibrary-v4.0.8.jar`. Options (a)–(c) are in B3a;
+      recommended first step: test GIANI 3.4.9 on the new libraries.
 - [ ] **Implement B3a** (`.github/workflows/release.yml`): on `v*` tags, build
       with JDK 21 and upload the plugin jar plus `IAClassLibrary` and
-      `TrackerLibrary` jars (see B3a for the `upload-complete-site` caveat).
+      `TrackerLibrary` jars to **CALM** with per-file uploads — **never
+      `upload-complete-site`**, which would delete the other plugins on
+      CALM. Blocked on the library-migration decision above.
 - [x] **ReadTheDocs (C1.3):** the repo is connected and builds as
       `adapt-docs`, and `README.md`/`CITATION.cff` link to
       <https://adapt-docs.readthedocs.io/>. Done 2026-12-20: the wiki `Home`
@@ -1205,9 +1237,8 @@ verification and release mechanics.
         Properties…*, swap slices and frames) to *Getting Started ▸ Quick
         start* and *Troubleshooting*.
   - [ ] **README: add a short *Install* section** — Fiji on Java 21, enable
-        the ADAPT update site, and enable **IJPB-plugins** (MorphoLibJ, the
-        step most often missed). Depends on the update-site name (the docs
-        already say **ADAPT**).
+        the **CALM** update site, and enable **IJPB-plugins** (MorphoLibJ, the
+        step most often missed).
   - [ ] **README: mention the new features** — one line each for TrackMate
         import and the inTRACKtive `tracks.csv` export, linking to the user
         guide.

@@ -5,8 +5,9 @@
 1. **Install Fiji** — download the latest Fiji from
    <https://fiji.sc/>. ADAPT targets **Java 21**, so use a Fiji build that runs
    on Java 21 (recent "latest" builds do).
-2. **Enable the ADAPT update site** — in Fiji, open
-   *Help ▸ Update…*, click *Manage update sites*, and tick the **ADAPT** site.
+2. **Enable the CALM update site** — in Fiji, open
+   *Help ▸ Update…*, click *Manage update sites*, and tick the **CALM** site
+   (<https://sites.imagej.net/CALM/>), which hosts ADAPT.
    Apply the changes and restart Fiji.
 3. **Install the required dependency** — ADAPT's segmentation needs MorphoLibJ,
    which is *not* part of base Fiji. Enable the **IJPB-plugins** update site.

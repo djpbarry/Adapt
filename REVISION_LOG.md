@@ -39,6 +39,21 @@ per cell" in `docs/index.md`/`AGENTS.md` is stale. All recorded as a "README
 and docs review" item in the release checklist; no fixes made yet. Version
 bumped to `4.0.39`.
 
+**Update site decided: `CALM`** (same day, same version). The site already
+exists (<https://sites.imagej.net/CALM/>) and is shared: it serves GIANI
+3.4.9, AnaMorf and other Crick facility plugins, plus the old
+`adapt-3.0.13.jar`, `iaclasslibrary-1.0.37.jar` and
+`trackerlibrary-3.0.10.jar` in `plugins/`. Two consequences, recorded in B3a
+and the release checklist: the release workflow must upload ADAPT's files
+individually (`upload-complete-site` would delete the other plugins), and the
+old library jars clash with the new `jars/IAClassLibrary-v2.5.0.jar` /
+`jars/TrackerLibrary-v4.0.8.jar`, so the migration needs a decision that
+takes GIANI 3.4.9 into account. `docs/getting_started.md` now says to enable
+**CALM** instead of a non-existent **ADAPT** site.
+
+Lesson: check what an update site already serves before planning uploads to
+it; "the ADAPT update site" was assumed to be new and empty.
+
 ---
 
 ## 2026-12-20 — ReadTheDocs and wiki redirect done (C1.3)
