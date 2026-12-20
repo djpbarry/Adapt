@@ -1151,7 +1151,7 @@ test has passed, and the H5 baseline tooling + manifest are committed
 
 ## Release checklist (M13 — first public release)
 
-Status as of 2026-12-20 (`4.0.38`). The feature scope for the first release
+Status as of 2026-12-20 (`4.0.39`). The feature scope for the first release
 (M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
 verification and release mechanics.
 
@@ -1193,6 +1193,37 @@ verification and release mechanics.
       build (checked: real ADAPT docs, including the Scripting and TrackMate
       pages). Revisit the RTD default version after the release merge to
       `master` if it should track the release branch instead.
+- [ ] **README and docs review** (found 2026-12-20 comparing `README.md` with
+      the docs; not yet done):
+  - [ ] **Test data doesn't match the Quick start.** `blebbing_cell.ome.tiff`
+        is stored as Z=500, T=1, but *Analyse Movie* needs Z=1, T>1, so a
+        new user following README → tutorial → test data gets the "must be a
+        hyperstack" error on the first run (`migrating_cell` is fine). Either
+        re-save `blebbing_cell` with Z/T swapped (Dave only: `test_data/` is
+        never hand-edited, and it is the H5 baseline input, so regenerate the
+        baseline afterwards), or add a one-line workaround (*Image ▸
+        Properties…*, swap slices and frames) to *Getting Started ▸ Quick
+        start* and *Troubleshooting*.
+  - [ ] **README: add a short *Install* section** — Fiji on Java 21, enable
+        the ADAPT update site, and enable **IJPB-plugins** (MorphoLibJ, the
+        step most often missed). Depends on the update-site name (the docs
+        already say **ADAPT**).
+  - [ ] **README: mention the new features** — one line each for TrackMate
+        import and the inTRACKtive `tracks.csv` export, linking to the user
+        guide.
+  - [ ] **README: trim *Scripting* to a teaser** that links to the docs'
+        *Scripting (macros)* section (the README lacks the `Batch Analysis`
+        example and the no-spaces-in-paths note).
+  - [ ] **YouTube tutorial** (linked from README and docs) probably shows the
+        pre-modernisation workflow (separate image windows, old output
+        layout). Dave to check; re-record, or caption it as showing an older
+        version.
+  - [ ] **"Two image stacks per cell"** wording in `docs/index.md` and
+        `AGENTS.md` is stale: the input is now one multi-channel hyperstack,
+        with cytosol/signal channels chosen in the dialog.
+  - Note: the test-data link (README, *Getting Started*) points at
+        `master`, which only has the old `ADAPT_Test_Data.zip` until the
+        release merge. No change needed; it resolves after the merge.
 - [ ] **Finalise `RELEASE_NOTES.md`:** replace "Unreleased" with the version
       and date.
 - [ ] **Tag with `maven-release-plugin`** (`v@{project.version}`). Decision 7's

@@ -27,6 +27,20 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-20 — README/docs review recorded as release to-dos
+
+Compared `README.md` with the docs. Nothing contradicts, but the review found
+one real first-run problem: the bundled `blebbing_cell.ome.tiff` is stored as
+Z=500, T=1, so following README → tutorial → test data fails *Analyse Movie*'s
+"Z=1, T>1" check. Also: the README has no install steps, doesn't mention
+TrackMate import or the inTRACKtive export, and has only a partial Scripting
+section; the YouTube tutorial is probably out of date; and "two image stacks
+per cell" in `docs/index.md`/`AGENTS.md` is stale. All recorded as a "README
+and docs review" item in the release checklist; no fixes made yet. Version
+bumped to `4.0.39`.
+
+---
+
 ## 2026-12-20 — ReadTheDocs and wiki redirect done (C1.3)
 
 Dave pasted the redirect into the GitHub wiki `Home` page and set up the RTD
