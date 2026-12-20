@@ -59,7 +59,7 @@
       "WebFetch(domain:jitpack.io)",
       "WebFetch(domain:javadoc.scijava.org)",
       "WebFetch(domain:imagej.net)",
-      "WebFetch(domain:adapt.readthedocs.io)"
+      "WebFetch(domain:adapt-docs.readthedocs.io)"
     ],
     "ask": [
       "Bash(git add *)",
