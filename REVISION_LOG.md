@@ -27,6 +27,16 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-20 — ReadTheDocs and wiki redirect done (C1.3)
+
+Dave pasted the redirect into the GitHub wiki `Home` page and set up the RTD
+default version. Checked: `https://adapt-docs.readthedocs.io/` serves the
+`development` build of the ADAPT docs (all five sections, including the
+Scripting and TrackMate pages). C1.3 and its release-checklist item are
+ticked. Version bumped to `4.0.38`.
+
+---
+
 ## 2026-12-20 — Machine-agnostic JDK note; release checklist refreshed
 
 - **`AGENTS.md` no longer records a JDK path.** `ce0828d` changed it from

@@ -497,9 +497,8 @@ TWOMBLI's `.github/workflows/release.yml`). ADAPT-specific decisions:
    Please update your bookmarks — this wiki is no longer maintained.
    ```
 
-   ✔ Connecting the repo to ReadTheDocs is done. The one remaining manual step
-   is to paste the redirect into the GitHub
-   wiki.
+   ✔ Both manual steps are done (2026-12-20): the repo is connected to
+   ReadTheDocs, and the redirect is on the GitHub wiki `Home` page.
 
 ### C2. Migrate and restructure content
 
@@ -1152,7 +1151,7 @@ test has passed, and the H5 baseline tooling + manifest are committed
 
 ## Release checklist (M13 — first public release)
 
-Status as of 2026-12-20 (`4.0.37`). The feature scope for the first release
+Status as of 2026-12-20 (`4.0.38`). The feature scope for the first release
 (M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
 verification and release mechanics.
 
@@ -1187,12 +1186,13 @@ verification and release mechanics.
 - [ ] **Implement B3a** (`.github/workflows/release.yml`): on `v*` tags, build
       with JDK 21 and upload the plugin jar plus `IAClassLibrary` and
       `TrackerLibrary` jars (see B3a for the `upload-complete-site` caveat).
-- [ ] **ReadTheDocs (C1.3):** ✔ the repo is connected and builds as
-      `adapt-docs` (<https://adapt-docs.readthedocs.io/en/development/>), and
-      `README.md`/`CITATION.cff` now link there. Still to do (manual): paste the
-      redirect into the GitHub wiki `Home` page, and confirm the RTD default
-      version shows the docs (the root URL serves the default version, which
-      should be the release branch once `master` has the docs).
+- [x] **ReadTheDocs (C1.3):** the repo is connected and builds as
+      `adapt-docs`, and `README.md`/`CITATION.cff` link to
+      <https://adapt-docs.readthedocs.io/>. Done 2026-12-20: the wiki `Home`
+      page carries the redirect, and the root URL serves the `development`
+      build (checked: real ADAPT docs, including the Scripting and TrackMate
+      pages). Revisit the RTD default version after the release merge to
+      `master` if it should track the release branch instead.
 - [ ] **Finalise `RELEASE_NOTES.md`:** replace "Unreleased" with the version
       and date.
 - [ ] **Tag with `maven-release-plugin`** (`v@{project.version}`). Decision 7's
