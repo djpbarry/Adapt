@@ -16,7 +16,7 @@ View the below tutorial on YouTube to get started with some [test data](https://
 
 [![YouTube ScreenShot](./docs/_static/YouTube.png)](https://youtu.be/TWD4mrTnXvk?feature=shared)
 
-For more detailed instructions on installation and usage, consult [the documentation](https://adapt.readthedocs.io/).
+For more detailed instructions on installation and usage, consult [the documentation](https://adapt-docs.readthedocs.io/).
 
 ## Scripting
 

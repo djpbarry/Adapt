@@ -40,10 +40,17 @@ dated narrative plus the "what not to do again" notes.
   (A.9) and interactive `Batch Analysis` (C). The G7 known-issue bullet notes
   it appears in GUI runs but not macro runs.
 
+- **Docs link corrected.** `README.md` and `CITATION.cff` linked to
+  `https://adapt.readthedocs.io/`, which serves an unrelated project
+  (`hrgrimsl/adapt`, Python). ADAPT's docs build as the RTD project
+  `adapt-docs`, so both now link to `https://adapt-docs.readthedocs.io/`; the
+  prepared wiki redirect and plan C1.3 were updated to match.
+
 Docs only; no code change. Version bumped to `4.0.37`.
 
-Lesson: keep machine-specific paths out of committed docs when the project is
-developed on more than one machine.
+Lessons: keep machine-specific paths out of committed docs when the project is
+developed on more than one machine. Before linking to a hosted URL built from a
+generic name, open it and check it really is this project.
 
 ---
 

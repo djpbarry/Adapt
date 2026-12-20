@@ -482,19 +482,23 @@ TWOMBLI's `.github/workflows/release.yml`). ADAPT-specific decisions:
 2. ✔ **`.readthedocs.yaml`** added for ReadTheDocs. RTD builds automatically on
    push via its GitHub integration (no separate CI job — per maintainer
    preference, the local Sphinx build is not wired into CI).
-3. **Partial.** `README.md` now links to `https://adapt.readthedocs.io/`
-   (done). The GitHub wiki redirect is prepared — paste this into the wiki
-   `Home` page, then the wiki can be archived:
+3. **Partial.** The repo is connected to ReadTheDocs as the `adapt-docs`
+   project and builds (e.g. <https://adapt-docs.readthedocs.io/en/development/>).
+   `README.md` and `CITATION.cff` link to `https://adapt-docs.readthedocs.io/`.
+   *(Corrected 2026-12-20: they previously linked to `adapt.readthedocs.io`,
+   which belongs to an unrelated project, `hrgrimsl/adapt`.)* The GitHub wiki
+   redirect is prepared — paste this into the wiki `Home` page, then the wiki
+   can be archived:
 
    ```markdown
    # ADAPT documentation has moved
 
-   The ADAPT documentation now lives at <https://adapt.readthedocs.io/>.
+   The ADAPT documentation now lives at <https://adapt-docs.readthedocs.io/>.
    Please update your bookmarks — this wiki is no longer maintained.
    ```
 
-   The two one-time manual steps remaining are (1) connect this repo to
-   ReadTheDocs in the RTD dashboard, and (2) paste the redirect into the GitHub
+   ✔ Connecting the repo to ReadTheDocs is done. The one remaining manual step
+   is to paste the redirect into the GitHub
    wiki.
 
 ### C2. Migrate and restructure content
@@ -1183,9 +1187,12 @@ verification and release mechanics.
 - [ ] **Implement B3a** (`.github/workflows/release.yml`): on `v*` tags, build
       with JDK 21 and upload the plugin jar plus `IAClassLibrary` and
       `TrackerLibrary` jars (see B3a for the `upload-complete-site` caveat).
-- [ ] **ReadTheDocs (C1.3, manual):** connect the repo in the RTD dashboard and
-      confirm `https://adapt.readthedocs.io/` builds; paste the redirect into
-      the GitHub wiki `Home` page.
+- [ ] **ReadTheDocs (C1.3):** ✔ the repo is connected and builds as
+      `adapt-docs` (<https://adapt-docs.readthedocs.io/en/development/>), and
+      `README.md`/`CITATION.cff` now link there. Still to do (manual): paste the
+      redirect into the GitHub wiki `Home` page, and confirm the RTD default
+      version shows the docs (the root URL serves the default version, which
+      should be the release branch once `master` has the docs).
 - [ ] **Finalise `RELEASE_NOTES.md`:** replace "Unreleased" with the version
       and date.
 - [ ] **Tag with `maven-release-plugin`** (`v@{project.version}`). Decision 7's

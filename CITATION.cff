@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0000-0003-2763-5244"
     affiliation: "The Francis Crick Institute"
 repository-code: "https://github.com/djpbarry/Adapt"
-url: "https://adapt.readthedocs.io/"
+url: "https://adapt-docs.readthedocs.io/"
 license: GPL-3.0-or-later
 keywords:
   - cell migration
