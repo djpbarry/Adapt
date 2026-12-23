@@ -27,6 +27,27 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-23 — `blebbing_cell.ome.tiff` re-saved as Z=1, T=500
+
+The bundled movie was stored as Z=500, T=1, so *Analyse Movie* rejected it when
+opened normally. Dave re-saved it from Fiji with a macro (Bio-Formats importer
+with *Swap dimensions*, then the Bio-Formats exporter with LZW) and replaced the
+file.
+
+- All 78,638,000 pixels are identical to the original. Size, channels, bit
+  depth, compression and plane order are unchanged; pixel size and frame
+  interval are still not set in the file.
+- SHA-256: `6272487c…` before, `82d5a52a…` after.
+- An interactive `4.0.39` run on the new file, opened without swapping, matches
+  the same day's run on the old one: 546 of 547 files are byte-identical,
+  images included, and `labels.zip` differs only in its timestamps.
+
+Macros that open this file with `swap_dimensions` must now drop that option.
+The `test_data/baselines/blebbing_cell.sha256` hashes have not been changed;
+that is the next checklist item. No code change. Version bumped to `4.0.42`.
+
+---
+
 ## 2026-12-23 — Interactive `Batch Analysis` passed; smoke test complete (#3, part C)
 
 Dave ran `Batch Analysis` from the dialog (`4.0.39`, `blebbing_cell` preset) on

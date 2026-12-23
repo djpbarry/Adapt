@@ -1176,7 +1176,7 @@ test has passed, and the H5 baseline tooling + manifest are committed
 
 ## Release checklist (M13 — first public release)
 
-Status as of 2026-12-23 (`4.0.41`). The feature scope for the first release
+Status as of 2026-12-23 (`4.0.42`). The feature scope for the first release
 (M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
 verification and release mechanics.
 
@@ -1201,18 +1201,15 @@ verification and release mechanics.
       passed in all three stages, with a normal full run afterwards (see
       `REVISION_LOG.md`), and interactive `Batch Analysis` on two movies
       (part C), whose text outputs match the single-movie run.
-- [ ] **Re-save `blebbing_cell.ome.tiff` as Z=1, T=500** (decided 2026-12-23;
-      do this before the H5 baseline, which uses it as input). It is stored as
-      Z=500, T=1, but *Analyse Movie* needs Z=1, T>1, so a new user following
-      README → tutorial → test data gets the "must be a hyperstack" error on
-      the first run (`migrating_cell` is fine). Dave replaces the file
-      (`test_data/` is never hand-edited); check that the pixels are unchanged
-      and that a run on the new file gives the same text outputs.
+- [x] **Re-save `blebbing_cell.ome.tiff` as Z=1, T=500.** It was stored as
+      Z=500, T=1, which *Analyse Movie* rejects, so a new user following
+      README → tutorial → test data got an error on the first run. Done
+      2026-12-23: pixels unchanged, and a run on the new file gives the same
+      outputs (see `REVISION_LOG.md`).
 - [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`
       manifest can't be regenerated because its preset/seed were never
       recorded. Commit a baseline preset (and macro) next to the manifest, and
-      regenerate the manifest from it. Waits for the `blebbing_cell` re-save
-      above.
+      regenerate the manifest from it, using the re-saved `blebbing_cell`.
 - [ ] **Update site: `CALM`** (decided 2026-12-20; it already exists and is
       shared with GIANI and other plugins — see B3a). Add the CALM upload
       credentials as the `UPDATE_USER` / `UPDATE_PASS` repo secrets.
@@ -1237,7 +1234,7 @@ verification and release mechanics.
       `master` if it should track the release branch instead.
 - [ ] **README and docs review** (found 2026-12-20 comparing `README.md` with
       the docs; not yet done):
-  - [ ] **Test data doesn't match the Quick start:** fixed by the
+  - [x] **Test data doesn't match the Quick start:** fixed 2026-12-23 by the
         `blebbing_cell` re-save above, so no workaround is needed in the docs.
   - [ ] **README: add a short *Install* section** — Fiji on Java 21, enable
         the **CALM** update site, and enable **IJPB-plugins** (MorphoLibJ, the
