@@ -1176,7 +1176,7 @@ test has passed, and the H5 baseline tooling + manifest are committed
 
 ## Release checklist (M13 — first public release)
 
-Status as of 2026-12-20 (`4.0.39`). The feature scope for the first release
+Status as of 2026-12-23 (`4.0.40`). The feature scope for the first release
 (M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
 verification and release mechanics.
 
@@ -1197,8 +1197,9 @@ verification and release mechanics.
       (all 7 missing files now written; see `REVISION_LOG.md`).
 - [ ] **Finish the manual Fiji smoke test (#3).** Done 2026-12-05 (`4.0.36`):
       interactive `Analyse Movie` steps A.1–A.8 and `Analyse TrackMate File`
-      (part B), both passed (see `REVISION_LOG.md`). Still to do: the cancel
-      check (A.9) and interactive `Batch Analysis` (part C).
+      (part B), both passed. Done 2026-12-23 (`4.0.39`): the cancel check (A.9),
+      passed in all three stages, with a normal full run afterwards (see
+      `REVISION_LOG.md`). Still to do: interactive `Batch Analysis` (part C).
 - [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`
       manifest can't be regenerated because its preset/seed were never
       recorded. Commit a baseline preset (and macro) next to the manifest, and
@@ -1275,6 +1276,10 @@ verification and release mechanics.
   while the recorder is open (found in the #3 smoke test; present since at
   least `4.0.31`). Decided 2026-12-05 to ship it as a known issue. Likely fix:
   pause recording during the analysis.
+- Cancelling can be slow, because the flag is only checked between major steps
+  (found in A.9): there is no check during the fluorescence step (about 90 s on
+  `blebbing_cell`) or while the visualisation stacks are saved (about 13 s
+  each). Likely fix: more checkpoints, starting between the two stack saves.
 
 **Deferred until after the release:** `BlebAnalyser` tests (A3), binary/
 `labels.zip` normalisation in the baseline check (H5), lint/format tooling (A5),

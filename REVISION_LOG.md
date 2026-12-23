@@ -27,6 +27,44 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-23 — Cancellation smoke test passed (release blocker #3, A.9)
+
+Dave cancelled an interactive `Analyse Movie` run once in each stage, then did a
+full run in the same Fiji session (`4.0.39`; `blebbing_cell`, cytosol 2, signal
+1, `test_data/blebbing_cell/params.json`). All three cancelled runs logged
+`Analysis cancelled by user.` with no exceptions, ran no trajectory analysis and
+wrote no `parameters.json`/`README.md`, so a missing manifest marks an
+incomplete run.
+
+| Cancelled during | Files left behind |
+|---|---|
+| Segmentation | none (empty output folder) |
+| Cell outputs | 7 map TIFFs in `images/cell_000/`, no tables |
+| Visualisations | 537 files: all cell outputs, 4 tables, both visualisation stacks, `labels.zip` |
+
+The full run afterwards was unaffected: the same 547 file names as the `4.0.36`
+run of 2026-12-05, and all 15 CSVs byte-identical. `README.md` differs only in
+the version, and `parameters.json` only in `"60.0"` vs `"60"` (see the
+2026-12-05 entry). Images were not compared. The log and files can't show
+whether the progress window closed and Fiji stayed responsive after each cancel;
+this was not separately confirmed.
+
+**Finding: cancelling can be slow**, because the flag is only checked between
+major steps:
+
+- *Visualisations:* drawing the frames is quick; nearly all the time goes on
+  saving the two stacks (about 13 s each), and `saveStacks()`/`saveOverlays()`
+  don't check the flag. The third run therefore wrote everything before stopping.
+- *Cell outputs:* there is no check during the fluorescence step, which took
+  about 90 s in the third run.
+
+Listed as a known issue in `RELEASE_NOTES.md`; not a release blocker.
+
+Still to do for #3: interactive `Batch Analysis` (C). Docs only; no code change.
+Version bumped to `4.0.40`.
+
+---
+
 ## 2026-12-20 — README/docs review recorded as release to-dos
 
 Compared `README.md` with the docs. Nothing contradicts, but the review found
@@ -126,8 +164,8 @@ was run on them. The output now has `parameters.json` and `README.md` at the
 root, and `instantaneous_velocities`, `mean_square_displacements`,
 `mean_velocities`, `run_lengths` and `spider_plot_data` in `tables/`, alongside
 the files batch already wrote. The log shows the trajectory analysis running,
-a per-file duration (`00:02:20`) and no errors. These outputs were not compared
-byte for byte with a single-movie run.
+a per-file duration (`00:02:20`) and no errors. The text outputs were later
+compared with a single-movie run (see part A below).
 
 **Interactive `Analyse Movie` smoke test (release blocker #3, part A, steps
 1–8; Dave, same day, `4.0.36`).** Covered the dialog, channel selection,

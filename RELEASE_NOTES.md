@@ -114,3 +114,9 @@ output has been restructured into a cleaner, more portable layout.
   processing (e.g. `selectImage("Mask of ")`, `roiManager("Save", ...)`).
   Delete everything after the `run("Analyse Movie", ...)` line before replaying
   the macro.
+- Cancelling is not always immediate. ADAPT finishes the step it is on first,
+  which can take a minute or more while it measures fluorescence, or while it
+  saves the visualisations of a long movie. The Log window shows
+  `Analysis cancelled by user.` once it has stopped. A cancelled run can leave
+  some files in the output folder; if there is no `parameters.json`, the run did
+  not finish.
