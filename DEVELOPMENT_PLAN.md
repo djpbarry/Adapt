@@ -1176,7 +1176,7 @@ test has passed, and the H5 baseline tooling + manifest are committed
 
 ## Release checklist (M13 — first public release)
 
-Status as of 2026-12-23 (`4.0.40`). The feature scope for the first release
+Status as of 2026-12-23 (`4.0.41`). The feature scope for the first release
 (M1, M4, M5, M7 Stage 1, M9 Stage 1, M10–M12) is complete; what remains is
 verification and release mechanics.
 
@@ -1195,15 +1195,24 @@ verification and release mechanics.
       the five `TrajectoryAnalysis` tables. Pre-existing since `4.0.6`.
       Fixed in `4.0.36` and confirmed 2026-12-05 by a batch macro run in Fiji
       (all 7 missing files now written; see `REVISION_LOG.md`).
-- [ ] **Finish the manual Fiji smoke test (#3).** Done 2026-12-05 (`4.0.36`):
+- [x] **Finish the manual Fiji smoke test (#3).** Done 2026-12-05 (`4.0.36`):
       interactive `Analyse Movie` steps A.1–A.8 and `Analyse TrackMate File`
       (part B), both passed. Done 2026-12-23 (`4.0.39`): the cancel check (A.9),
       passed in all three stages, with a normal full run afterwards (see
-      `REVISION_LOG.md`). Still to do: interactive `Batch Analysis` (part C).
+      `REVISION_LOG.md`), and interactive `Batch Analysis` on two movies
+      (part C), whose text outputs match the single-movie run.
+- [ ] **Re-save `blebbing_cell.ome.tiff` as Z=1, T=500** (decided 2026-12-23;
+      do this before the H5 baseline, which uses it as input). It is stored as
+      Z=500, T=1, but *Analyse Movie* needs Z=1, T>1, so a new user following
+      README → tutorial → test data gets the "must be a hyperstack" error on
+      the first run (`migrating_cell` is fine). Dave replaces the file
+      (`test_data/` is never hand-edited); check that the pixels are unchanged
+      and that a run on the new file gives the same text outputs.
 - [ ] **Make the H5 baseline reproducible:** the committed `blebbing_cell`
       manifest can't be regenerated because its preset/seed were never
       recorded. Commit a baseline preset (and macro) next to the manifest, and
-      regenerate the manifest from it.
+      regenerate the manifest from it. Waits for the `blebbing_cell` re-save
+      above.
 - [ ] **Update site: `CALM`** (decided 2026-12-20; it already exists and is
       shared with GIANI and other plugins — see B3a). Add the CALM upload
       credentials as the `UPDATE_USER` / `UPDATE_PASS` repo secrets.
@@ -1228,15 +1237,8 @@ verification and release mechanics.
       `master` if it should track the release branch instead.
 - [ ] **README and docs review** (found 2026-12-20 comparing `README.md` with
       the docs; not yet done):
-  - [ ] **Test data doesn't match the Quick start.** `blebbing_cell.ome.tiff`
-        is stored as Z=500, T=1, but *Analyse Movie* needs Z=1, T>1, so a
-        new user following README → tutorial → test data gets the "must be a
-        hyperstack" error on the first run (`migrating_cell` is fine). Either
-        re-save `blebbing_cell` with Z/T swapped (Dave only: `test_data/` is
-        never hand-edited, and it is the H5 baseline input, so regenerate the
-        baseline afterwards), or add a one-line workaround (*Image ▸
-        Properties…*, swap slices and frames) to *Getting Started ▸ Quick
-        start* and *Troubleshooting*.
+  - [ ] **Test data doesn't match the Quick start:** fixed by the
+        `blebbing_cell` re-save above, so no workaround is needed in the docs.
   - [ ] **README: add a short *Install* section** — Fiji on Java 21, enable
         the **CALM** update site, and enable **IJPB-plugins** (MorphoLibJ, the
         step most often missed).

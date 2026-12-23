@@ -27,6 +27,31 @@ dated narrative plus the "what not to do again" notes.
 
 ---
 
+## 2026-12-23 — Interactive `Batch Analysis` passed; smoke test complete (#3, part C)
+
+Dave ran `Batch Analysis` from the dialog (`4.0.39`, `blebbing_cell` preset) on
+two movies made from `blebbing_cell`: `1_short` (first 100 frames), then
+`2_full` (all 500), each split into single-channel cytosol (C2) and signal (C1)
+stacks. This is the first check of a multi-file batch since the `4.0.36` fix.
+
+- Both output folders are complete: root manifest, `labels.zip` and 12 tables.
+- `2_full` matches the same day's single-movie `4.0.39` run: the same 547 file
+  names, and all 15 CSVs, `parameters.json` and `README.md` byte-identical. So
+  nothing carried over from the first movie, and the dialog's settings reach the
+  manifest. Images were not compared.
+
+That completes release blocker #3.
+
+**Decision (Dave): re-save `blebbing_cell.ome.tiff` with the correct dimension
+order before any baseline work.** It is stored as Z=500, T=1 and should be Z=1,
+T=500. The file is the H5 baseline input, so the baseline preset, macro and
+hashes should be made from the corrected file. This replaces the alternative of
+documenting a workaround.
+
+Docs only; no code change. Version bumped to `4.0.41`.
+
+---
+
 ## 2026-12-23 — Cancellation smoke test passed (release blocker #3, A.9)
 
 Dave cancelled an interactive `Analyse Movie` run once in each stage, then did a
